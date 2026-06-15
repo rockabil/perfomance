@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import type { Country } from '../../types';
 import { DataTable } from '../data-table/data-table';
 
@@ -18,9 +18,9 @@ type CountryCardProps = {
 };
 
 export const CountryCard = memo(function CountryCard({ country, selectedYear, selectedColumns }: CountryCardProps)   {
-  const yearDataMap = createYearDataMap(country.data);
-  const population = getPopulationForYear(yearDataMap, selectedYear);
-  const co2 = getCo2ForYear(yearDataMap, selectedYear);
+  const yearDataMap = useMemo(() => createYearDataMap(country.data), [country.data]);
+  const population = useMemo(() => getPopulationForYear(yearDataMap, selectedYear), [yearDataMap, selectedYear] );
+  const co2 = useMemo(() => getCo2ForYear(yearDataMap, selectedYear), [yearDataMap, selectedYear]);
 
   return (
     <div className={styles.card}>

@@ -1,6 +1,7 @@
 import { useMemo, memo } from 'react';
 import type { Country } from '../../types';
 import { VirtualizedCountryList } from '../virtualized-country-list/virtualized-country-list';
+import { CountryCard } from '../country-card/country-card';
 import { getPopulationForYear, createYearDataMap } from '../../utils/data-transformers';
 
 import styles from './country-list.module.css';
@@ -45,13 +46,28 @@ export const CountryList = memo(function CountryList({
       });
   }, [countries, searchQuery, selectedRegion, selectedYear, sortField, sortOrder]);
   
+  const shouldVirtualize = filteredAndSortedCountries.length > 30;
+  
   return (
     <div className={styles.countryList}>
-      <VirtualizedCountryList 
-        countries={filteredAndSortedCountries}
-        selectedYear={selectedYear}
-        selectedColumns={selectedColumns}
-      />
+      {shouldVirtualize ? (
+        <VirtualizedCountryList
+          countries={filteredAndSortedCountries}
+          selectedYear={selectedYear}
+          selectedColumns={selectedColumns}
+        />
+      ) : (
+        <>
+          {filteredAndSortedCountries.map((country) => (
+            <CountryCard
+              key={country.id}
+              country={country}
+              selectedYear={selectedYear}
+              selectedColumns={selectedColumns}
+            />
+          ))}
+        </>
+      )}
     </div>
   );
 });
