@@ -36,28 +36,28 @@
 
 ### Interaction B: Search countries
 
-- **Commit duration**: \_\4\7 s
-- **Render duration**: \_\167\9 ms
+- **Commit duration**: \_\4\2s
+- **Render duration**: \_\117\5 ms
 - **Screenshot**: ![screenshot](performance-starter\screenshots\optimized\searching.png)
 
 ### Interaction C: Change year
 
-- **Commit duration**: \_\_\_ s
-- **Render duration**: \_\_\_ ms
-- **Screenshot**: ![screenshot](image.png)
+- **Commit duration**: \_\2\5 s
+- **Render duration**: \_\71\2 ms
+- **Screenshot**: ![screenshot](performance-starter\screenshots\optimized\year.png)
 
 ### Interaction D: Toggle column
 
-- **Commit duration**: \_\_\_ s
-- **Render duration**: \_\_\_ ms
-- **Screenshot**: ![screenshot](image.png)
+- **Commit duration**: \_\1\7 s
+- **Render duration**: \_\20\2 ms
+- **Screenshot**: ![screenshot](performance-starter\screenshots\optimized\toggling.png)
 
 ## Summary of Improvements
 
-| Interaction      | Baseline (ms) | Optimized (ms) | Improvement |
-| ---------------- | ------------- | -------------- | ----------- |
-| Sort countries   | \_\1473\5     | \_\_\_         | \_\_\_%     |
-| Search countries | \_\134\8      | \_\_\_         | \_\_\_%     |
-| Change year      | \_\81\5       | \_\_\_         | \_\_\_%     |
-| Toggle column    | \_\63.9\      | \_\_\_         | \_\_\_%     |
-| **Average**      | **\_\438\4**  | **\_\_\_**     | **\_\_\_%** |
+| Interaction      | Baseline (ms) | Optimized (ms) | Improvement  |
+| ---------------- | ------------- | -------------- | -----------  |
+| Sort countries   | \_\1473\5     | \_\273\5       | \_\538\7%    |
+| Search countries | \_\134\8      | \_\117\5       | \_\11\4%     |
+| Change year      | \_\81\5       | \_\71\2        | \_\11\4%     |
+| Toggle column    | \_\63.9\      | \_\20\2        | \_\316\3_%   |
+| **Average**      | **\_\438\4**  | **\_\120\6**   | **\_\363\5%**|
