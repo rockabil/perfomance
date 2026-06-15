@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useMemo } from 'react';
 import {FixedSizeList as List, type ListChildComponentProps } from 'react-window';
 import { CountryCard } from '../country-card/country-card';
 import type { Country } from '../../types';
@@ -34,13 +34,17 @@ export const VirtualizedCountryList = memo(function VirtualizedCountryList({
   selectedYear,
   selectedColumns,
 }: VirtualizedCountryListProps) {
+  const itemData = useMemo(
+    () => ({ countries, selectedYear, selectedColumns }),
+    [countries, selectedYear, selectedColumns]
+  );
   return (
     <List
       height={600}
       itemCount={countries.length}
-      itemSize={120}
+      itemSize={150}
       width="100%"
-      itemData={{ countries, selectedYear, selectedColumns }}
+      itemData={itemData}
     >
       {Row}
     </List>

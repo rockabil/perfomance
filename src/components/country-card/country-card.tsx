@@ -17,7 +17,7 @@ type CountryCardProps = {
   selectedColumns: string[];
 };
 
-export const CountryCard = memo(function CountryCard({ country, selectedYear, selectedColumns }: CountryCardProps) {
+export const CountryCard = memo(function CountryCard({ country, selectedYear, selectedColumns }: CountryCardProps)   {
   const yearDataMap = createYearDataMap(country.data);
   const population = getPopulationForYear(yearDataMap, selectedYear);
   const co2 = getCo2ForYear(yearDataMap, selectedYear);

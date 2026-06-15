@@ -44,6 +44,7 @@ export const CountryList = memo(function CountryList({
         }
       });
   }, [countries, searchQuery, selectedRegion, selectedYear, sortField, sortOrder]);
+  
   return (
     <div className={styles.countryList}>
       <VirtualizedCountryList 
